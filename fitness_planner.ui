@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FitnessPlannerWindow</class>
+ <widget class="QMainWindow" name="FitnessPlannerWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>860</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>800</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Фітнес-планувальник</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow { background-color: #eef4f3; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout" stretch="0,0,1,0,0,0">
+    <property name="spacing">
+     <number>14</number>
+    </property>
+    <property name="leftMargin">
+     <number>22</number>
+    </property>
+    <property name="topMargin">
+     <number>20</number>
+    </property>
+    <property name="rightMargin">
+     <number>22</number>
+    </property>
+    <property name="bottomMargin">
+     <number>18</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="headerFrame">
+      <property name="styleSheet">
+       <string notr="true">QFrame#headerFrame { background-color: #294b50; border-radius: 14px; }</string>
+      </property>
+      <layout class="QVBoxLayout" name="headerLayout">
+       <property name="leftMargin">
+        <number>20</number>
+       </property>
+       <property name="topMargin">
+        <number>15</number>
+       </property>
+       <property name="rightMargin">
+        <number>20</number>
+       </property>
+       <property name="bottomMargin">
+        <number>15</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="styleSheet">
+          <string notr="true">QLabel { color: #f2fbf9; font-size: 25px; font-weight: 700; background: transparent; }</string>
+         </property>
+         <property name="text">
+          <string>Фітнес-планувальник</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="addGroup">
+      <property name="styleSheet">
+       <string notr="true">QGroupBox { background-color: #ffffff; border: 1px solid #d3e2e0; border-radius: 12px; margin-top: 14px; }
+QGroupBox::title { subcontrol-origin: margin; left: 16px; padding: 0 6px; color: #294b50; background-color: #eef4f3; border-radius: 6px; }</string>
+      </property>
+      <property name="title">
+       <string>ДОДАТИ ТРЕНУВАННЯ</string>
+      </property>
+      <layout class="QVBoxLayout" name="addLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>28</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>14</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="addTopRow">
+         <item>
+          <widget class="QLabel" name="dateLabel">
+           <property name="text">
+            <string>Дата</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="dayField">
+           <property name="styleSheet">
+            <string notr="true">QLineEdit { background-color: #ffffff; color: #1f3a3e; border: 1px solid #bcd0cd; border-radius: 8px; padding: 6px 10px; selection-background-color: #2f8f83; }
+QLineEdit:focus { border: 1px solid #2f8f83; }</string>
+           </property>
+           <property name="placeholderText">
+            <string>ДД.ММ.РРРР</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="exerciseLabel">
+           <property name="text">
+            <string>Вправа</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="exerciseField">
+           <property name="styleSheet">
+            <string notr="true">QLineEdit { background-color: #ffffff; color: #1f3a3e; border: 1px solid #bcd0cd; border-radius: 8px; padding: 6px 10px; selection-background-color: #2f8f83; }
+QLineEdit:focus { border: 1px solid #2f8f83; }</string>
+           </property>
+           <property name="placeholderText">
+            <string>Наприклад, присідання</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="addBottomRow">
+         <item>
+          <widget class="QLabel" name="durationLabel">
+           <property name="text">
+            <string>Тривалість</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="durationField">
+           <property name="styleSheet">
+            <string notr="true">QSpinBox { background-color: #ffffff; color: #1f3a3e; padding: 4px 6px; min-height: 22px; }</string>
+           </property>
+           <property name="suffix">
+            <string> хв</string>
+           </property>
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>600</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="repsLabel">
+           <property name="text">
+            <string>Повторення</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="repsField">
+           <property name="styleSheet">
+            <string notr="true">QSpinBox { background-color: #ffffff; color: #1f3a3e; padding: 4px 6px; min-height: 22px; }</string>
+           </property>
+           <property name="minimum">
+            <number>0</number>
+           </property>
+           <property name="maximum">
+            <number>1000</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="doneCheckbox">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QCheckBox { color: #1f3a3e; spacing: 8px; }</string>
+           </property>
+           <property name="text">
+            <string>Вже виконано</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="addButton">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton { background-color: #2f8f83; color: #ffffff; border: 1px solid #2f8f83; border-radius: 8px; padding: 7px 16px; font-weight: 600; }
+QPushButton:hover { background-color: #277b71; }
+QPushButton:pressed { background-color: #1f665e; }
+QPushButton:disabled { color: #9db0ad; background-color: #eef4f3; border: 1px solid #d3e2e0; }</string>
+           </property>
+           <property name="text">
+            <string>＋ Додати</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="clearButton">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton { background-color: #e3eeec; color: #294b50; border: 1px solid #c5d8d5; border-radius: 8px; padding: 7px 16px; font-weight: 600; }
+QPushButton:hover { background-color: #d4e6e3; }
+QPushButton:pressed { background-color: #c3dad6; }
+QPushButton:disabled { color: #9db0ad; background-color: #eef4f3; border: 1px solid #d3e2e0; }</string>
+           </property>
+           <property name="text">
+            <string>Очистити</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="addSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>30</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="limitsLabel">
+         <property name="styleSheet">
+          <string notr="true">QLabel { color: #71858a; font-size: 11px; }</string>
+         </property>
+         <property name="text">
+          <string>Тривалість: 1–600 хв. Повторення: 0–1000 (0 — для вправ без повторень, наприклад біг).</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="workoutsGroup">
+      <property name="styleSheet">
+       <string notr="true">QGroupBox { background-color: #ffffff; border: 1px solid #d3e2e0; border-radius: 12px; margin-top: 14px; }
+QGroupBox::title { subcontrol-origin: margin; left: 16px; padding: 0 6px; color: #294b50; background-color: #eef4f3; border-radius: 6px; }</string>
+      </property>
+      <property name="title">
+       <string>МОЇ ТРЕНУВАННЯ</string>
+      </property>
+      <layout class="QVBoxLayout" name="workoutsLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>28</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>14</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="searchRow">
+         <item>
+          <widget class="QLineEdit" name="searchField">
+           <property name="styleSheet">
+            <string notr="true">QLineEdit { background-color: #ffffff; color: #1f3a3e; border: 1px solid #bcd0cd; border-radius: 8px; padding: 6px 10px; selection-background-color: #2f8f83; }
+QLineEdit:focus { border: 1px solid #2f8f83; }</string>
+           </property>
+           <property name="placeholderText">
+            <string>Пошук за датою або назвою вправи</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="searchButton">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton { background-color: #e3eeec; color: #294b50; border: 1px solid #c5d8d5; border-radius: 8px; padding: 7px 16px; font-weight: 600; }
+QPushButton:hover { background-color: #d4e6e3; }
+QPushButton:pressed { background-color: #c3dad6; }
+QPushButton:disabled { color: #9db0ad; background-color: #eef4f3; border: 1px solid #d3e2e0; }</string>
+           </property>
+           <property name="text">
+            <string>Знайти</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="showAllButton">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton { background-color: #e3eeec; color: #294b50; border: 1px solid #c5d8d5; border-radius: 8px; padding: 7px 16px; font-weight: 600; }
+QPushButton:hover { background-color: #d4e6e3; }
+QPushButton:pressed { background-color: #c3dad6; }
+QPushButton:disabled { color: #9db0ad; background-color: #eef4f3; border: 1px solid #d3e2e0; }</string>
+           </property>
+           <property name="text">
+            <string>Усі записи</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="searchSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="tableInfo">
+           <property name="text">
+            <string>Записів: 0</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="workoutsTable">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>140</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QTableWidget { background-color: #ffffff;color: #1f3a3e; gridline-color: #e1ecea; border: 1px solid #d3e2e0; border-radius: 8px; selection-background-color: #cfe9e5; selection-color: #123a36; }
+QTableWidget::item { padding: 4px 8px; }
+QHeaderView::section { background-color: #294b50; color: #f2fbf9; border: none; padding: 8px; font-weight: 600; }</string>
+         </property>
+         <property name="editTriggers">
+          <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionMode">
+          <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+         </property>
+         <property name="rowCount">
+          <number>0</number>
+         </property>
+         <property name="columnCount">
+          <number>5</number>
+         </property>
+         <attribute name="horizontalHeaderDefaultSectionSize">
+          <number>150</number>
+         </attribute>
+         <attribute name="horizontalHeaderStretchLastSection">
+          <bool>true</bool>
+         </attribute>
+         <attribute name="verticalHeaderVisible">
+          <bool>false</bool>
+         </attribute>
+         <attribute name="verticalHeaderStretchLastSection">
+          <bool>false</bool>
+         </attribute>
+         <column>
+          <property name="text">
+           <string>Дата</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Вправа</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Хвилини</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Повтори</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Статус</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="tableActionsRow">
+      <item>
+       <widget class="QLabel" name="tableHint">
+        <property name="styleSheet">
+         <string notr="true">QLabel { color: #71858a; font-size: 11px; }</string>
+        </property>
+        <property name="text">
+         <string>Виберіть рядок, щоб змінити його статус або видалити.</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="tableActionSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="toggleButton">
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton { background-color: #e3eeec; color: #294b50; border: 1px solid #c5d8d5; border-radius: 8px; padding: 7px 16px; font-weight: 600; }
+QPushButton:hover { background-color: #d4e6e3; }
+QPushButton:pressed { background-color: #c3dad6; }
+QPushButton:disabled { color: #9db0ad; background-color: #eef4f3; border: 1px solid #d3e2e0; }</string>
+        </property>
+        <property name="text">
+         <string>Змінити статус</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="deleteButton">
+        <property name="enabled">
+         <bool>true</bool>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton { background-color: #fdecec; color: #b3261e; border: 1px solid #f0c4c1; border-radius: 8px; padding: 7px 16px; font-weight: 600; }
+QPushButton:hover { background-color: #f9d9d7; }
+QPushButton:pressed { background-color: #f3c4c1; }
+QPushButton:disabled { color: #9db0ad; background-color: #eef4f3; border: 1px solid #d3e2e0; }</string>
+        </property>
+        <property name="text">
+         <string>Видалити</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="statisticsGroup">
+      <property name="styleSheet">
+       <string notr="true">QGroupBox { background-color: #ffffff; border: 1px solid #d3e2e0; border-radius: 12px; margin-top: 14px; }
+QGroupBox::title { subcontrol-origin: margin; left: 16px; padding: 0 6px; color: #294b50; background-color: #eef4f3; border-radius: 6px; }</string>
+      </property>
+      <property name="title">
+       <string>СТАТИСТИКА ЗА ТИЖДЕНЬ</string>
+      </property>
+      <layout class="QVBoxLayout" name="statisticsLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>28</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>14</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="weekSelectRow">
+         <item>
+          <widget class="QLabel" name="weekDateLabel">
+           <property name="text">
+            <string>Дата в потрібному тижні</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="weekField">
+           <property name="styleSheet">
+            <string notr="true">QLineEdit { background-color: #ffffff; color: #1f3a3e; border: 1px solid #bcd0cd; border-radius: 8px; padding: 6px 10px; selection-background-color: #2f8f83; }
+QLineEdit:focus { border: 1px solid #2f8f83; }</string>
+           </property>
+           <property name="placeholderText">
+            <string>ДД.ММ.РРРР</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="summaryButton">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton { background-color: #e3eeec; color: #294b50; border: 1px solid #c5d8d5; border-radius: 8px; padding: 7px 16px; font-weight: 600; }
+QPushButton:hover { background-color: #d4e6e3; }
+QPushButton:pressed { background-color: #c3dad6; }
+QPushButton:disabled { color: #9db0ad; background-color: #eef4f3; border: 1px solid #d3e2e0; }</string>
+           </property>
+           <property name="text">
+            <string>Підсумок тижня</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="planButton">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton { background-color: #2f8f83; color: #ffffff; border: 1px solid #2f8f83; border-radius: 8px; padding: 7px 16px; font-weight: 600; }
+QPushButton:hover { background-color: #277b71; }
+QPushButton:pressed { background-color: #1f665e; }
+QPushButton:disabled { color: #9db0ad; background-color: #eef4f3; border: 1px solid #d3e2e0; }</string>
+           </property>
+           <property name="text">
+            <string>План і факт</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="weekSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="summaryText">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>60</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QLabel { color: #1f3a3e; background-color: #f5faf9; border: 1px solid #d3e2e0; border-radius: 8px; padding: 8px 12px; }</string>
+         </property>
+         <property name="text">
+          <string>Оберіть дату тижня та натисніть одну з кнопок вище.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="progressRow">
+         <item>
+          <widget class="QProgressBar" name="progressBar">
+           <property name="visible">
+            <bool>false</bool>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QProgressBar { background-color: #dcebe8; border: none; border-radius: 8px; min-height: 18px; text-align: center; color: #123a36; font-weight: 600; }
+QProgressBar::chunk { background-color: #2f8f83; border-radius: 8px; }</string>
+           </property>
+           <property name="minimum">
+            <number>0</number>
+           </property>
+           <property name="maximum">
+            <number>100</number>
+           </property>
+           <property name="value">
+            <number>0</number>
+           </property>
+           <property name="textVisible">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="progressText">
+           <property name="visible">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="statusText">
+      <property name="styleSheet">
+       <string notr="true">QLabel { color: #49666a; padding: 4px 2px; }</string>
+      </property>
+      <property name="text">
+       <string>Готово до роботи.</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
